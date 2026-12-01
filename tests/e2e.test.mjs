@@ -41,6 +41,7 @@ const MOVES = {
   R: [[150, 0]],
   U: [[0, -150]],
   D: [[0, 150]],
+  UD: [[0, -150], [0, 150]],
   LR: [[-150, 0], [150, 0]],
   DR: [[0, 150], [150, 0]],
   RL: [[150, 0], [-150, 0]],
@@ -183,6 +184,17 @@ test('↓ over a scrollable block scrolls the block first, then the page', async
   await gesture(p, 'D', { start: [700, 120] });
   s = await scrollState(p);
   assert.equal(s.page, s.pageMax);
+  await p.close();
+});
+
+test('↑↓ reloads the page', async () => {
+  const p = await open('/one', '/two');
+  await p.evaluate(() => (window.marker = true));
+  const loaded = p.waitForEvent('load', { timeout: 3000 });
+  await gesture(p, 'UD');
+  await loaded;
+  assert.equal(p.url(), origin + '/two');
+  assert.equal(await p.evaluate(() => window.marker), undefined);
   await p.close();
 });
 

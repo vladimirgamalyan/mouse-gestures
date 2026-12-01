@@ -15,6 +15,7 @@ const MSG = {
 const TAB_ACTIONS = {
   back: (tab) => chrome.tabs.goBack(tab.id),
   forward: (tab) => chrome.tabs.goForward(tab.id),
+  reload: (tab) => chrome.tabs.reload(tab.id),
   // Like Ctrl+T: a new tab at the end of the window where the gesture was made.
   newTab: (tab) => chrome.tabs.create({ windowId: tab.windowId }),
   closeTab: (tab) => chrome.tabs.remove(tab.id),

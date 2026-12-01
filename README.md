@@ -26,6 +26,7 @@ a spyware module. So this is my own extension: small, transparent and safe.
 |---------|-----------------------------------------------|
 | ←       | Back                                          |
 | →       | Forward                                       |
+| ↑ ↓     | Reload                                        |
 | ← →     | New tab (at the end of the window, like Ctrl+T) |
 | ↓ →     | Close tab                                     |
 | ↑       | Scroll to top                                 |
@@ -81,7 +82,7 @@ and reload the tabs again.
 extension/
   manifest.json      — extension manifest
   src/content.js     — gesture recognition across frames, on-screen hint, scrolling
-  src/background.js  — tab actions (back, forward, new, close), input relay from iframes
+  src/background.js  — tab actions (back, forward, reload, new, close), input relay from iframes
 tests/
   e2e.test.mjs       — end-to-end tests in a real Chromium
 ```

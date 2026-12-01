@@ -17,6 +17,7 @@
   const GESTURES = {
     L: { action: 'back', label: 'Back' },
     R: { action: 'forward', label: 'Forward' },
+    UD: { action: 'reload', label: 'Reload' },
     LR: { action: 'newTab', label: 'New tab' },
     DR: { action: 'closeTab', label: 'Close tab' },
     U: { action: 'scrollTop', label: 'Scroll to top' },
